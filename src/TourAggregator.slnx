@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/integrations/">
+    <Project Path="integrations/TourAggregator.Integration.Vostok/TourAggregator.Integration.Vostok.csproj" />
+    <Project Path="integrations/TourAggregator.Integration.Vpoxod/TourAggregator.Integration.Vpoxod.csproj" />
+  </Folder>
+  <Project Path="TourAggregator.API/TourAggregator.API.csproj" />
+  <Project Path="TourAggregator.Application/TourAggregator.Application.csproj" />
+  <Project Path="TourAggregator.Domain/TourAggregator.Domain.csproj" />
+  <Project Path="TourAggregator.Infrastructure/TourAggregator.Infrastructure.csproj" />
+  <Project Path="TourAggregator.Worker/TourAggregator.Worker.csproj" />
+</Solution>

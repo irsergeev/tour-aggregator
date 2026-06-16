@@ -8,10 +8,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Cronos" Version="0.9.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\TourAggregator.Bootstrap\TourAggregator.Bootstrap.csproj" />
     <ProjectReference Include="..\TourAggregator.Application\TourAggregator.Application.csproj" />
     <ProjectReference Include="..\TourAggregator.Infrastructure\TourAggregator.Infrastructure.csproj" />
     <ProjectReference Include="..\integrations\TourAggregator.Integration.Vpoxod\TourAggregator.Integration.Vpoxod.csproj" />

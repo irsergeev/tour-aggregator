@@ -14,7 +14,7 @@ TourAggregator.Application     — use cases (поиск, синхронизац
 TourAggregator.Infrastructure  — MongoDB
 TourAggregator.Integration.*   — парсеры внешних сайтов
 TourAggregator.API             — REST API по данным из БД
-TourAggregator.Worker          — фоновая синхронизация каждые 12 часов
+TourAggregator.Worker          — фоновая синхронизация по cron-расписанию
 ```
 
 ## Запуск
@@ -59,6 +59,7 @@ GET /api/tours?activityDateFrom=2026-06-12&activityDateTo=2026-06-20&durationNig
 
 `appsettings.json` в API и Worker:
 
+- `Worker` — расписание синхронизации (`CronExpression`, `RunOnStartup`)
 - `MongoDb` — подключение к MongoDB
 - `Integrations:Vpoxod` — лимиты парсинга vpoxod.ru
 - `Integrations:Vostok` — лимиты парсинга «Движение на Восток»

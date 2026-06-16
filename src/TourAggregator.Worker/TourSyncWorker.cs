@@ -1,21 +1,44 @@
+using Cronos;
 using TourAggregator.Application.Services;
 
 namespace TourAggregator.Worker;
 
 public sealed class TourSyncWorker(
     ITourSyncService syncService,
+    WorkerSettings settings,
     ILogger<TourSyncWorker> logger) : BackgroundService
 {
-    private static readonly TimeSpan SyncInterval = TimeSpan.FromHours(12);
-
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        await RunSyncAsync(stoppingToken);
+        var cron = CronExpression.Parse(settings.CronExpression, CronFormat.IncludeSeconds);
 
-        using var timer = new PeriodicTimer(SyncInterval);
-
-        while (await timer.WaitForNextTickAsync(stoppingToken))
+        if (settings.RunOnStartup)
         {
+            await RunSyncAsync(stoppingToken);
+        }
+
+        while (!stoppingToken.IsCancellationRequested)
+        {
+            var now = DateTimeOffset.UtcNow;
+            var next = cron.GetNextOccurrence(now, TimeZoneInfo.Utc);
+
+            if (next is null)
+            {
+                logger.LogWarning("Cron expression '{CronExpression}' has no upcoming occurrences", settings.CronExpression);
+                return;
+            }
+
+            var delay = next.Value - now;
+            if (delay > TimeSpan.Zero)
+            {
+                logger.LogInformation(
+                    "Next tour sync scheduled at {NextRunUtc} (in {Delay})",
+                    next.Value,
+                    delay);
+
+                await Task.Delay(delay, stoppingToken);
+            }
+
             await RunSyncAsync(stoppingToken);
         }
     }

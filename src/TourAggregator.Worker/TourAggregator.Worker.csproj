@@ -16,6 +16,7 @@
     <ProjectReference Include="..\TourAggregator.Infrastructure\TourAggregator.Infrastructure.csproj" />
     <ProjectReference Include="..\integrations\TourAggregator.Integration.Vpoxod\TourAggregator.Integration.Vpoxod.csproj" />
     <ProjectReference Include="..\integrations\TourAggregator.Integration.Vostok\TourAggregator.Integration.Vostok.csproj" />
+    <ProjectReference Include="..\integrations\TourAggregator.Integration.TurclubPik\TourAggregator.Integration.TurclubPik.csproj" />
   </ItemGroup>
 
 </Project>

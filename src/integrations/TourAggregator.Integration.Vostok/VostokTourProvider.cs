@@ -1,6 +1,4 @@
-using System.Net.Http.Headers;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using TourAggregator.Domain.Entities;
 using TourAggregator.Domain.Enums;
 using TourAggregator.Domain.Providers;
@@ -10,15 +8,15 @@ using TourAggregator.Integration.Vostok.Parsing;
 namespace TourAggregator.Integration.Vostok;
 
 public sealed class VostokTourProvider(
-    HttpClient httpClient,
-    IOptions<VostokOptions> options,
+    IHttpClientFactory httpClientFactory,
+    VostokOptions options,
     ILogger<VostokTourProvider> logger) : ITourProvider
 {
     public TourSource Source => TourSource.Vostok;
 
     public async Task<IReadOnlyList<AggregatedTour>> FetchToursAsync(CancellationToken cancellationToken = default)
     {
-        var settings = options.Value;
+        var settings = options;
         var listingUrls = await DiscoverListingUrlsAsync(settings, cancellationToken);
         var tours = new List<AggregatedTour>();
 
@@ -87,9 +85,8 @@ public sealed class VostokTourProvider(
     private async Task<string> GetStringAsync(string url, CancellationToken cancellationToken)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
-        request.Headers.UserAgent.ParseAdd("TourAggregator/1.0 (+https://github.com/tour-aggregator)");
-        request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("text/html"));
 
+        var httpClient = httpClientFactory.CreateClient(nameof(VostokTourProvider));
         using var response = await httpClient.SendAsync(request, cancellationToken);
         response.EnsureSuccessStatusCode();
         return await response.Content.ReadAsStringAsync(cancellationToken);

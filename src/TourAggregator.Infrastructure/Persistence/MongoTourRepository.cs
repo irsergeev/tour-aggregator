@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using TourAggregator.Domain.Entities;
 using TourAggregator.Domain.Enums;
@@ -11,11 +10,10 @@ public sealed class MongoTourRepository : ITourRepository
 {
     private readonly IMongoCollection<AggregatedTourDocument> _collection;
 
-    public MongoTourRepository(IMongoClient mongoClient, IOptions<MongoDbSettings> settings)
+    public MongoTourRepository(IMongoClient mongoClient, MongoDbSettings settings)
     {
-        var mongoSettings = settings.Value;
-        var database = mongoClient.GetDatabase(mongoSettings.DatabaseName);
-        _collection = database.GetCollection<AggregatedTourDocument>(mongoSettings.ToursCollectionName);
+        var database = mongoClient.GetDatabase(settings.DatabaseName);
+        _collection = database.GetCollection<AggregatedTourDocument>(settings.ToursCollectionName);
 
         _collection.Indexes.CreateOne(new CreateIndexModel<AggregatedTourDocument>(
             Builders<AggregatedTourDocument>.IndexKeys

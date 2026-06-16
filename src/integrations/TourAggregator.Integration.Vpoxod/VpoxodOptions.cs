@@ -4,13 +4,13 @@ public class VpoxodOptions
 {
     public const string SectionName = "Integrations:Vpoxod";
 
-    public string BaseUrl { get; set; } = "https://www.vpoxod.ru";
+    public required string BaseUrl { get; set; }
 
-    public int PerPage { get; set; } = 24;
+    public required int PerPage { get; set; }
 
-    public int MaxPages { get; set; } = 30;
+    public required int MaxPages { get; set; }
 
-    public int RequestDelayMs { get; set; } = 500;
+    public required int RequestDelayMs { get; set; }
 
-    public bool EnrichStartLocation { get; set; } = true;
+    public required bool EnrichStartLocation { get; set; }
 }

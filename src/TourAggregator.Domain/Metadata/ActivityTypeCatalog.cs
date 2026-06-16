@@ -24,4 +24,18 @@ public static class ActivityTypeCatalog
         "Рыбалка и сафари",
         "Прокат оборудования"
     ];
+
+    public static readonly IReadOnlyList<string> TurclubPik =
+    [
+        "Пеший поход",
+        "Восхождение",
+        "Сплав",
+        "Вело",
+        "Сап",
+        "Каяк",
+        "Горные лыжи",
+        "Сноуборд",
+        "Автотур",
+        "Треккинг"
+    ];
 }

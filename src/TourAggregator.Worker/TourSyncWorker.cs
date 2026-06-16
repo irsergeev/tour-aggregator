@@ -3,7 +3,7 @@ using TourAggregator.Application.Services;
 namespace TourAggregator.Worker;
 
 public sealed class TourSyncWorker(
-    IServiceScopeFactory scopeFactory,
+    ITourSyncService syncService,
     ILogger<TourSyncWorker> logger) : BackgroundService
 {
     private static readonly TimeSpan SyncInterval = TimeSpan.FromHours(12);
@@ -13,6 +13,7 @@ public sealed class TourSyncWorker(
         await RunSyncAsync(stoppingToken);
 
         using var timer = new PeriodicTimer(SyncInterval);
+
         while (await timer.WaitForNextTickAsync(stoppingToken))
         {
             await RunSyncAsync(stoppingToken);
@@ -25,8 +26,6 @@ public sealed class TourSyncWorker(
 
         try
         {
-            await using var scope = scopeFactory.CreateAsyncScope();
-            var syncService = scope.ServiceProvider.GetRequiredService<ITourSyncService>();
             await syncService.SyncAllProvidersAsync(cancellationToken);
         }
         catch (Exception ex)

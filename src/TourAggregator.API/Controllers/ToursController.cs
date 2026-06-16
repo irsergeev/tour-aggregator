@@ -39,7 +39,8 @@ public class ToursController(ITourSearchService tourSearchService) : ControllerB
         return Ok(new
         {
             Vpoxod = ActivityTypeCatalog.Vpoxod,
-            Vostok = ActivityTypeCatalog.Vostok
+            Vostok = ActivityTypeCatalog.Vostok,
+            TurclubPik = ActivityTypeCatalog.TurclubPik
         });
     }
 }

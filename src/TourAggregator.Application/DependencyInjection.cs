@@ -7,8 +7,9 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        services.AddScoped<ITourSearchService, TourSearchService>();
-        services.AddScoped<ITourSyncService, TourSyncService>();
+        // Keep stateless services singleton-friendly for BackgroundService injection
+        services.AddSingleton<ITourSearchService, TourSearchService>();
+        services.AddSingleton<ITourSyncService, TourSyncService>();
         return services;
     }
 }

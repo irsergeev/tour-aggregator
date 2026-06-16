@@ -4,6 +4,7 @@
 
 - [vpoxod.ru](https://www.vpoxod.ru/) — календарь заездов
 - [Движение на Восток](https://xn-----7kcgdhiahtc3a6adsa4cs.xn--p1ai/) — объявления HivePress
+- [turclub-pik.ru](https://turclub-pik.ru/) — поиск туров (JSON-LD Event)
 
 ## Архитектура
 

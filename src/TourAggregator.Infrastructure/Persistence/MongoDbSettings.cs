@@ -4,9 +4,9 @@ public class MongoDbSettings
 {
     public const string SectionName = "MongoDb";
 
-    public string ConnectionString { get; set; } = "mongodb://localhost:27017";
+    public required string ConnectionString { get; set; }
 
-    public string DatabaseName { get; set; } = "tour_aggregator";
+    public required string DatabaseName { get; set; }
 
-    public string ToursCollectionName { get; set; } = "tours";
+    public required string ToursCollectionName { get; set; }
 }

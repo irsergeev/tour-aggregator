@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using MongoDB.Driver;
+using TourAggregator.Bootstrap.Configuration;
 using TourAggregator.Domain.Repositories;
 using TourAggregator.Infrastructure.Persistence;
 
@@ -10,11 +11,12 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        services.Configure<MongoDbSettings>(configuration.GetSection(MongoDbSettings.SectionName));
+        var mongoSettings = configuration.GetSectionNotNull<MongoDbSettings>(MongoDbSettings.SectionName);
+        services.AddSingleton(mongoSettings);
 
         services.AddSingleton<IMongoClient>(sp =>
         {
-            var settings = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<MongoDbSettings>>().Value;
+            var settings = sp.GetRequiredService<MongoDbSettings>();
             return new MongoClient(settings.ConnectionString);
         });
 

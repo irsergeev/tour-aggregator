@@ -1,6 +1,4 @@
-using System.Net.Http.Headers;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using TourAggregator.Domain.Entities;
 using TourAggregator.Domain.Enums;
 using TourAggregator.Domain.Providers;
@@ -10,15 +8,15 @@ using TourAggregator.Integration.Vpoxod.Parsing;
 namespace TourAggregator.Integration.Vpoxod;
 
 public sealed class VpoxodTourProvider(
-    HttpClient httpClient,
-    IOptions<VpoxodOptions> options,
+    IHttpClientFactory httpClientFactory,
+    VpoxodOptions options,
     ILogger<VpoxodTourProvider> logger) : ITourProvider
 {
     public TourSource Source => TourSource.Vpoxod;
 
     public async Task<IReadOnlyList<AggregatedTour>> FetchToursAsync(CancellationToken cancellationToken = default)
     {
-        var settings = options.Value;
+        var settings = options;
         var firstPageHtml = await GetStringAsync(BuildCalendarUrl(settings, 1), cancellationToken);
         var lastPage = VpoxodCalendarParser.ParseLastPage(firstPageHtml, settings.PerPage) ?? 1;
         var maxPage = Math.Min(lastPage, settings.MaxPages);
@@ -88,9 +86,8 @@ public sealed class VpoxodTourProvider(
     private async Task<string> GetStringAsync(string url, CancellationToken cancellationToken)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
-        request.Headers.UserAgent.ParseAdd("TourAggregator/1.0 (+https://github.com/tour-aggregator)");
-        request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("text/html"));
 
+        var httpClient = httpClientFactory.CreateClient(nameof(VpoxodTourProvider));
         using var response = await httpClient.SendAsync(request, cancellationToken);
         response.EnsureSuccessStatusCode();
         return await response.Content.ReadAsStringAsync(cancellationToken);
